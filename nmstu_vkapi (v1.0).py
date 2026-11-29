@@ -123,7 +123,22 @@ with zipfile.ZipFile('Vk-posts.zip', 'w') as zipf:
       filename = group.removeprefix('https://vk.ru/') + '.txt'
       with open(filename, 'w', encoding='utf-8-sig') as f:
         for post in content_of_posts:
-          f.write(post + '\n\n')   # пост + пустая строка
+          f.write(post + '\n\n\n')   # пост + пустая строка
       zipf.write(filename)
 
 files.download('Vk-posts.zip')
+
+import pandas # библиотека для сохранения результата запроса в Excel-файл
+      #dataframe = pandas.DataFrame(content_of_posts)
+      #dataframe.to_csv('' + group.removeprefix('https://vk.ru/') + '.txt', sep='|', index=False, encoding='utf-8-sig')
+      #zipf.write('' + group.removeprefix('https://vk.ru/')+ '.txt')
+      #content_of_posts.extend(re.sub(r'\[(?:club|id)\d+\|([^\]]+)\]', r'\1', emoji.replace_emoji(post['text'], replace='')) for post in posts)
+#rows = []
+  #files.download('' + group.removeprefix('https://vk.ru/') + '.txt')
+# .extend([{"Пост": re.sub(r'\[(?:club|id)\d+\|([^\]]+)\]', r'\1', emoji.replace_emoji(post['text'], replace='')), "Ссылка": group} for post in posts])
+#re.sub(r'\[(?:club|id)\d+\|([^\]]+)\]', r'\1', emoji.replace_emoji(post['text'], replace=''))
+#dataframe = pandas.DataFrame(rows)
+#dataframe.to_csv('posts.txt', sep='|', index=False, encoding='utf-8-sig')
+#files.download('posts.txt')
+#dataframe.to_excel("result.xlsx", index=False)
+#files.download("result.xlsx")
