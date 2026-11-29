@@ -108,7 +108,7 @@ for block in unique_blocks:
 for filename, blocks in cleaned_files.items():
     cleaned_name = f"cleaned_{filename}"
     with open(cleaned_name, 'w', encoding='utf-8') as f:
-        f.write('\n\n'.join(blocks))
+        f.write('\n\n\n'.join(blocks))
 
 with zipfile.ZipFile('cleaned_files.zip', 'w') as zipf:
     for filename in cleaned_files:
