@@ -33,10 +33,14 @@ def clean_text(text: Any) -> str:
         return ""
     text = str(text)
     text = text.replace("\r\n", "\n").replace("\r", "\n")
+
+    # Удаляем управляющие символы, недопустимые в XML
+    # (оставляем \t = \x09 и \n = \x0A)
+    text = re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]", "", text)
+
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
-
 
 def truncate(text: str, limit: int) -> str:
     if limit and len(text) > limit:
